@@ -16,9 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://bvivuage22oh7" path="res://Energy_Wave.png" id="9_fedht"]
 [ext_resource type="Texture2D" uid="uid://5k6dmqe4n34a" path="res://Stop_Running.png" id="11_aicyk"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1c7e0"]
-size = Vector2(2410, 117)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yiyh1"]
 size = Vector2(1152, 80)
 
@@ -835,18 +832,6 @@ animations = [{
 }]
 
 [node name="Node2D" type="Node2D" unique_id=1477041661]
-
-[node name="Ground" type="StaticBody2D" parent="." unique_id=1825064637]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1976048105]
-position = Vector2(877, -278)
-shape = SubResource("RectangleShape2D_1c7e0")
-
-[node name="ColorRect" type="ColorRect" parent="Ground/CollisionShape2D" unique_id=1644308771]
-offset_left = 90.5
-offset_top = -641.5
-offset_right = 1293.5
-offset_bottom = -529.5
 
 [node name="Arena" type="Node2D" parent="." unique_id=943918768]
 position = Vector2(-36, -3)

@@ -25,7 +25,7 @@ func _ready():
 	$Menu/GameButton.grab_focus()
 
 func _on_game_pressed():
-	get_tree().change_scene_to_file("res://arena.tscn")
+	get_tree().change_scene_to_file("res://slot_select.tscn")
 
 func _on_settings_pressed():
 	menu.hide()

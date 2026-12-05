@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://b44j1p3gbkra1"]
+
+[ext_resource type="Texture2D" uid="uid://dpptl3etv4qju" path="res://orig.png" id="1_tcd7h"]
+[ext_resource type="Script" uid="uid://dj7c1ehm3bqre" path="res://slot_select.gd" id="2_ig4xu"]
+
+[node name="SlotSelect" type="Control" unique_id=927681489]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_ig4xu")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1066106886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_tcd7h")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=900513940]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 3.0
+offset_top = 97.0
+offset_right = 3.0
+offset_bottom = 185.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.48267943, 0.33934456, 0.799937, 1)
+theme_override_font_sizes/font_size = 64
+text = "Select Save"
+horizontal_alignment = 1
+
+[node name="Slots" type="VBoxContainer" parent="." unique_id=2145098644]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="BackButton" type="Button" parent="." unique_id=1857555293]
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 45.0
+grow_vertical = 0
+text = "Back"
