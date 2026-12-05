@@ -4,15 +4,28 @@ const SPEED = 250.0
 const JUMP_VELOCITY = -450.0
 const DASH_SPEED = 600.0
 const DASH_TIME = 0.35
-const ATTACK_TIME = 0.25
 const LAND_TIME = 0.3
 const STOP_TIME = 0.25
+
+const ATTACK_KEYS = {
+	KEY_X: "attack",
+	KEY_Z: "double_strike",
+	KEY_C: "energy_wave",
+	KEY_V: "aerial_strike",
+}
+const ATTACK_TIMES = {
+	"attack": 0.25,
+	"double_strike": 0.35,
+	"energy_wave": 0.5,
+	"aerial_strike": 0.5,
+}
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var facing = 1
 var dashing = false
 var dash_timer = 0.0
 var attacking = false
+var attack_anim = ""
 var attack_timer = 0.0
 var landing_timer = 0.0
 var stop_timer = 0.0
@@ -38,10 +51,11 @@ func _input(event):
 			dash_timer = DASH_TIME
 			attacking = false
 			restart("dash")
-		elif event.keycode == KEY_X and not attacking and not dashing:
+		elif ATTACK_KEYS.has(event.keycode) and not attacking and not dashing:
+			attack_anim = ATTACK_KEYS[event.keycode]
 			attacking = true
-			attack_timer = ATTACK_TIME
-			restart("attack")
+			attack_timer = ATTACK_TIMES[attack_anim]
+			restart(attack_anim)
 
 func _physics_process(delta):
 	var dir = Input.get_axis("ui_left", "ui_right")
@@ -83,9 +97,11 @@ func _physics_process(delta):
 		velocity.y = JUMP_VELOCITY
 		jumps_left -= 1
 
-	# Ghemuit
+	# Mișcare orizontală
 	var crouching = is_on_floor() and Input.is_action_pressed("ui_down")
-	if crouching:
+	var rooted = attacking and is_on_floor() \
+		and (attack_anim == "energy_wave" or attack_anim == "double_strike")
+	if crouching or rooted:
 		velocity.x = 0
 	else:
 		velocity.x = dir * SPEED
@@ -97,7 +113,7 @@ func _physics_process(delta):
 
 	# Animații (în ordinea priorității)
 	if attacking:
-		anim("attack")
+		anim(attack_anim)
 	elif not is_on_floor():
 		if velocity.y < 0:
 			if double_jumping:

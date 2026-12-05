@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://clpk1fsjb806s"]
+
+[ext_resource type="Script" uid="uid://dpiawc0gxrn78" path="res://main_menu.gd" id="1_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://dpptl3etv4qju" path="res://orig.png" id="2_fu7sn"]
+
+[node name="Control" type="Control" unique_id=1130187361]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7vrkn")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1006954515]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fu7sn")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=746134363]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 3.0
+offset_top = 97.0
+offset_right = 3.0
+offset_bottom = 185.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.48267943, 0.33934456, 0.799937, 1)
+theme_override_font_sizes/font_size = 64
+text = "BROKEN HALO"
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1975065126]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="GameButton" type="Button" parent="Menu" unique_id=1682210987]
+custom_minimum_size = Vector2(240, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Game"
+
+[node name="SettingsButton" type="Button" parent="Menu" unique_id=2107079233]
+custom_minimum_size = Vector2(240, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Settings"
+
+[node name="LeaveButton" type="Button" parent="Menu" unique_id=210835723]
+custom_minimum_size = Vector2(240, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Leave
+"
+
+[node name="SettingsPanel" type="PanelContainer" parent="." unique_id=369218006]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.0
+offset_top = -55.0
+offset_right = 22.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel" unique_id=1802707240]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="SettingsTitle" type="Label" parent="SettingsPanel/VBox" unique_id=1090195511]
+layout_mode = 2
+text = "Settings"
+
+[node name="VolumeLabel" type="Label" parent="SettingsPanel/VBox" unique_id=1952728790]
+layout_mode = 2
+text = "Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsPanel/VBox" unique_id=1790828449]
+custom_minimum_size = Vector2(300, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="FullscreenCheck" type="CheckButton" parent="SettingsPanel/VBox" unique_id=276769994]
+layout_mode = 2
+text = "Fullscrean"
+
+[node name="BackButton" type="Button" parent="SettingsPanel/VBox" unique_id=1475844209]
+layout_mode = 2
+text = "Back"
