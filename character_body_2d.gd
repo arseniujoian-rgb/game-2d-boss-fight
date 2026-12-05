@@ -23,12 +23,12 @@ var prev_dir = 0.0
 
 @onready var sprite = $AnimatedSprite2D
 
-func anim(name):
-	if sprite.animation != name:
-		sprite.play(name)
+func anim(anim_name):
+	if sprite.animation != anim_name:
+		sprite.play(anim_name)
 
-func restart(name):
-	sprite.play(name)
+func restart(anim_name):
+	sprite.play(anim_name)
 	sprite.set_frame_and_progress(0, 0.0)
 
 func _input(event):
